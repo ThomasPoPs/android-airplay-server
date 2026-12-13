@@ -1,7 +1,10 @@
 package io.github.jqssun.airplay
 
+import android.content.Context
 import android.content.SharedPreferences
 import android.media.MediaFormat
+import android.os.Build
+import android.provider.Settings
 import androidx.core.content.edit
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -72,8 +75,19 @@ object Prefs {
 
     fun forced(v: String) = when (v) { ON -> true; OFF -> false; else -> null }
 
-    val SERVER_NAME = str("server_name", "Android AirPlay", restart = true)
+    // blank = follow the Android device name, see serverName()
+    val SERVER_NAME = str("server_name", "", restart = true)
     val SERVER_PORT = int("server_port", 7000, 1..65535, restart = true)
+
+    // name advertised to senders: the stored name, or else "<device name> AirPlay", the device name being
+    // the one set in Settings > System > About (Settings.Global "device_name", API 25+), or else maker + model.
+    // The suffix matters: Google TV already advertises the bare device name (_androidtvremote2._tcp), and the
+    // platform mDNS advertiser then never finishes probing an _airplay._tcp instance with that same name.
+    fun serverName(context: Context, stored: String): String = stored.trim().ifBlank {
+        val device = Settings.Global.getString(context.contentResolver, "device_name").orEmpty().trim()
+            .ifBlank { "${Build.MANUFACTURER} ${Build.MODEL}".trim() }
+        if (device.isEmpty()) "Android AirPlay" else "$device AirPlay"
+    }
     val AUTO_START = bool("auto_start", true)
     val BOOT_AUTO_START = bool("boot_auto_start", true)
     val RUN_IN_BACKGROUND = bool("run_in_background", true)

@@ -92,7 +92,8 @@ fun SettingsScreen(viewModel: MainViewModel) {
         SettingTextField(
             label = stringResource(R.string.setting_server_name),
             value = serverName,
-            onCommit = { viewModel.set(Prefs.SERVER_NAME, it) }
+            onCommit = { viewModel.set(Prefs.SERVER_NAME, it) },
+            description = stringResource(R.string.setting_server_name_auto, Prefs.serverName(LocalContext.current, ""))
         )
 
         SettingTextField(

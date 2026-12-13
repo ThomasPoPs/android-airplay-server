@@ -602,7 +602,8 @@ private fun OverviewContent(
     val localNetwork by viewModel.localNetwork.collectAsState()
     val grant = state != ServerState.RUNNING && localNetwork != LocalNetworkAccess.GRANTED
     val connections by viewModel.connectionCount.collectAsState()
-    val serverName by viewModel.pref(Prefs.SERVER_NAME).collectAsState()
+    val storedName by viewModel.pref(Prefs.SERVER_NAME).collectAsState()
+    val serverName = Prefs.serverName(LocalContext.current, storedName)
     val videoResolution by viewModel.videoResolution.collectAsState()
     val idlePreview by viewModel.pref(Prefs.IDLE_PREVIEW).collectAsState()
     val mirroringActive by viewModel.mirroringActive.collectAsState()
