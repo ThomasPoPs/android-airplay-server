@@ -1,5 +1,9 @@
 # AirPlay Receiver for Android
 
+> [!NOTE]
+> **This is a fork of [jqssun/android-airplay-server](https://github.com/jqssun/android-airplay-server)** that plays videos sent from Safari's AirPlay button, names the receiver after the TV automatically and pins its build checksums.
+> To build it and install it on an Android TV or Google TV device, follow **[INSTALL.md](INSTALL.md)**. The rest of this page is the upstream README; its badges and store links refer to the upstream app.
+
 [![Stars](https://img.shields.io/github/stars/jqssun/android-airplay-server)](https://github.com/jqssun/android-airplay-server)
 [![GitHub](https://img.shields.io/github/downloads/jqssun/android-airplay-server/total?label=GitHub&logo=GitHub)](https://github.com/jqssun/android-airplay-server/releases)
 [![license](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/jqssun/android-airplay-server/blob/main/LICENSE)
